@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research – Saleh Ashkboos</title>
+  <meta name="description" content="Papers and code by Saleh Ashkboos, grouped by topic: financial services, LLM acceleration, and weather and climate prediction.">
+  <meta property="og:title" content="Research – Saleh Ashkboos">
+  <meta property="og:description" content="Papers and code, grouped by topic.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sashkboos.github.io/research.html">
+  <link rel="canonical" href="https://sashkboos.github.io/research.html">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Applies a saved Light or Dark choice before the page paints -->
+  <script>
+    try {
+      var saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") document.documentElement.setAttribute("data-theme", saved);
+    } catch (e) {}
+  </script>
+</head>
+
+<body>
+<div class="page">
+
+  <div class="top">
+    <a class="home" href="index.html">Saleh Ashkboos</a>
+
+    <nav class="nav" aria-label="Sections">
+      <a href="index.html#about">About</a>
+      <a href="index.html#news">News</a>
+      <a href="research.html" aria-current="page">Research</a>
+    </nav>
+
+    <!-- Theme switch, wired up by js/site.js -->
+    <div class="theme switch" role="group" aria-label="Colour theme" hidden>
+      <button type="button" value="system">System</button>
+      <button type="button" value="light">Light</button>
+      <button type="button" value="dark">Dark</button>
+    </div>
+  </div>
+
+
+  <header class="page-head">
+    <h1>Research</h1>
+    <p class="lede">Papers and code, grouped by topic. Newest first in each group.</p>
+  </header>
+
+
+  <!-- ====================================================================
+       RESEARCH
+
+       Each <div class="group row" data-topic> is one topic. The filter
+       buttons at the top of the page are built from these groups by
+       js/site.js, so there is nothing else to keep in sync.
+
+       To add a project, copy this block into the right topic
+       (newest first). Leave out any line you don’t need.
+
+       <article class="project">
+         <header>
+           <h4>Project title</h4>
+           <span class="venue">Venue 2027</span>
+         </header>
+         <p class="summary">One sentence on what it does.</p>
+         <p class="authors"><b>Saleh Ashkboos</b>, Co Author</p>
+         <p class="links">
+           <a href="">Paper</a>
+           <a href="">Code</a>
+         </p>
+       </article>
+
+       To add a topic, copy a whole <div class="group row" data-topic> ... </div>
+       and change its <h3>. A group without data-topic gets no filter button
+       and shows only under “All”.
+       ==================================================================== -->
+  <section class="section" id="projects">
+    <div class="row">
+      <h2>Topics</h2>
+      <!-- Topic filter, filled in by js/site.js -->
+      <div class="topics switch" role="group" aria-label="Show papers by topic" hidden></div>
+    </div>
+
+    <!-- Topic ---------------------------------------------------------- -->
+    <div class="group row" data-topic>
+      <h3>Financial Services</h3>
+      <div>
+
+        <article class="project">
+          <header>
+            <h4>Reasoning Supervision and Capability Retention in LoRA Domain Adaptation</h4>
+            <span class="venue">Preprint, 2026</span>
+          </header>
+          <p class="summary">A study of LoRA fine-tuning on financial tasks that compares training on labels alone with training on a teacher’s reasoning traces, and measures what each does to the model’s general capabilities.</p>
+          <p class="authors"><b>Saleh Ashkboos</b>, Dhruv Desai, Lavinia Ghita</p>
+          <p class="links">
+            <a href="https://arxiv.org/abs/2611.17072">Paper</a>
+          </p>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- Topic ---------------------------------------------------------- -->
+    <div class="group row" data-topic>
+      <h3>LLM Acceleration</h3>
+      <div>
+
+        <article class="project">
+          <header>
+            <h4>Bridging the Gap Between Promise and Performance for Microscaling FP4 Quantization</h4>
+            <span class="venue">ICLR 2026</span>
+          </header>
+          <p class="summary">A study of the MXFP4 and NVFP4 formats for post-training quantization, and MR-GPTQ, a GPTQ variant built for them with block-wise Hadamard transforms and matching GPU kernels.</p>
+          <p class="authors">Vage Egiazarian, Roberto L. Castro, Denis Kuznedelev, Andrei Panferov, Eldar Kurtic, Shubhra Pandit, Alexandre Marques, Mark Kurtz, <b>Saleh Ashkboos</b>, Torsten Hoefler, Dan Alistarh</p>
+          <p class="links">
+            <a href="https://arxiv.org/abs/2509.23202">Paper</a>
+            <a href="https://github.com/IST-DASLab/FP-Quant">Code</a>
+          </p>
+        </article>
+
+        <article class="project">
+          <header>
+            <h4>Beyond Outliers: A Study of Optimizers Under Quantization</h4>
+            <span class="venue">ICLR 2026</span>
+          </header>
+          <p class="summary">How the choice of optimizer changes a model’s robustness to quantization, for both post-training quantization and quantization-aware training, on models from 50M to 1.5B parameters.</p>
+          <p class="authors">Georgios Vlassis, <b>Saleh Ashkboos</b>, Alexandra Volkova, Torsten Hoefler, Dan Alistarh</p>
+          <p class="links">
+            <a href="https://arxiv.org/abs/2509.23500">Paper</a>
+          </p>
+        </article>
+
+        <article class="project">
+          <header>
+            <h4>Quartet: Native FP4 Training Can Be Optimal for Large Language Models</h4>
+            <span class="venue">NeurIPS 2025</span>
+          </header>
+          <p class="summary">End-to-end FP4 training for LLMs with every linear layer in low precision, implemented with CUDA kernels for NVIDIA Blackwell GPUs.</p>
+          <p class="authors">Roberto L. Castro, Andrei Panferov, Soroush Tabesh, Oliver Sieberling, Jiale Chen, Mahdi Nikdan, <b>Saleh Ashkboos</b>, Dan Alistarh</p>
+          <p class="links">
+            <a href="https://arxiv.org/abs/2505.14669">Paper</a>
+            <a href="https://github.com/IST-DASLab/Quartet">Code</a>
+          </p>
+        </article>
+
+        <article class="project">
+          <header>
+            <h4>HALO: Hadamard-Assisted Lower-Precision Optimization for LLMs</h4>
+            <span class="venue">NeurIPS 2025</span>
+          </header>
+          <p class="summary">Quantization-aware fine-tuning for Transformers that places Hadamard rotations in the forward and backward passes, so every large matrix multiplication runs in low precision.</p>
+          <p class="authors"><b>Saleh Ashkboos</b>, Mahdi Nikdan, Soroush Tabesh, Roberto L. Castro, Torsten Hoefler, Dan Alistarh</p>
+          <p class="links">
+            <a href="https://arxiv.org/abs/2501.02625">Paper</a>
+            <a href="https://github.com/IST-DASLab/HALO">Code</a>
+          </p>
+        </article>
+
+        <article class="project">
+          <header>
+            <h4>QuaRot: Outlier-Free 4-Bit Inference in Rotated LLMs</h4>
+            <span class="venue">NeurIPS 2024</span>
+          </header>
+          <p class="summary">Rotates an LLM to remove outliers from its hidden state without changing the output, then quantizes all weights, activations and the KV cache to 4 bits.</p>
+          <p class="authors"><b>Saleh Ashkboos</b>, Amirkeivan Mohtashami, Maximilian L. Croci, Bo Li, Pashmina Cameron, Martin Jaggi, Dan Alistarh, Torsten Hoefler, James Hensman</p>
+          <p class="links">
+            <a href="https://arxiv.org/abs/2404.00456">Paper</a>
+            <a href="https://github.com/spcl/QuaRot">Code</a>
+          </p>
+        </article>
+
+        <article class="project">
+          <header>
+            <h4>QUIK: Towards End-to-End 4-Bit Inference on Generative Large Language Models</h4>
+            <span class="venue">EMNLP 2024</span>
+          </header>
+          <p class="summary">Runs most of LLM inference with 4-bit weights and activations while keeping a few outliers in higher precision, with GPU kernels up to 3.4× faster than FP16.</p>
+          <p class="authors"><b>Saleh Ashkboos</b>, Ilia Markov, Elias Frantar, Tingxuan Zhong, Xincheng Wang, Jie Ren, Torsten Hoefler, Dan Alistarh</p>
+          <p class="links">
+            <a href="https://arxiv.org/abs/2310.09259">Paper</a>
+            <a href="https://github.com/IST-DASLab/QUIK">Code</a>
+          </p>
+        </article>
+
+        <article class="project">
+          <header>
+            <h4>SliceGPT: Compress Large Language Models by Deleting Rows and Columns</h4>
+            <span class="venue">ICLR 2024</span>
+          </header>
+          <p class="summary">Post-training sparsification that replaces each weight matrix with a smaller dense one, removing up to 25% of a model’s parameters.</p>
+          <p class="authors"><b>Saleh Ashkboos</b>, Maximilian L. Croci, Marcelo Gennari do Nascimento, Torsten Hoefler, James Hensman</p>
+          <p class="links">
+            <a href="https://arxiv.org/abs/2401.15024">Paper</a>
+            <a href="https://github.com/microsoft/TransformerCompression">Code</a>
+          </p>
+        </article>
+
+        <article class="project">
+          <header>
+            <h4>SpQR: A Sparse-Quantized Representation for Near-Lossless LLM Weight Compression</h4>
+            <span class="venue">ICLR 2024</span>
+          </header>
+          <p class="summary">A compressed format that stores outlier weights in higher precision and everything else in 3 to 4 bits, for near-lossless LLM compression.</p>
+          <p class="authors">Tim Dettmers, Ruslan Svirschevski, Vage Egiazarian, Denis Kuznedelev, Elias Frantar, <b>Saleh Ashkboos</b>, Alexander Borzunov, Torsten Hoefler, Dan Alistarh</p>
+          <p class="links">
+            <a href="https://arxiv.org/abs/2306.03078">Paper</a>
+            <a href="https://github.com/Vahe1994/SpQR">Code</a>
+          </p>
+        </article>
+
+        <article class="project">
+          <header>
+            <h4>GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers</h4>
+            <span class="venue">ICLR 2023</span>
+          </header>
+          <p class="summary">One-shot weight quantization from approximate second-order information. Takes a 175-billion-parameter model to 3 or 4 bits per weight in about four GPU hours.</p>
+          <p class="authors">Elias Frantar, <b>Saleh Ashkboos</b>, Torsten Hoefler, Dan Alistarh</p>
+          <p class="links">
+            <a href="https://arxiv.org/abs/2210.17323">Paper</a>
+            <a href="https://github.com/IST-DASLab/gptq">Code</a>
+          </p>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- Topic ---------------------------------------------------------- -->
+    <div class="group row" data-topic>
+      <h3>Weather and Climate Prediction</h3>
+      <div>
+
+        <article class="project">
+          <header>
+            <h4>ENS-10: A Dataset For Post-Processing Ensemble Weather Forecasts</h4>
+            <span class="venue">NeurIPS 2022</span>
+          </header>
+          <p class="summary">Ten ensemble members over 20 years of weather simulations, with a benchmark task for correcting 48-hour forecasts.</p>
+          <p class="authors"><b>Saleh Ashkboos</b>, Langwen Huang, Nikoli Dryden, Tal Ben-Nun, Peter Dueben, Lukas Gianinazzi, Luca Kummer, Torsten Hoefler</p>
+          <p class="links">
+            <a href="https://arxiv.org/abs/2206.14786">Paper</a>
+            <a href="https://github.com/spcl/ens10">Code</a>
+          </p>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- Topic ---------------------------------------------------------- -->
+    <div class="group row">
+      <h3>Other</h3>
+      <div>
+
+        <article class="project">
+          <header>
+            <h4>ProbGraph: High-Performance and High-Accuracy Graph Mining with Probabilistic Set Representations</h4>
+            <span class="venue">SC 2022, best paper</span>
+          </header>
+          <p class="summary">A graph representation built on probabilistic sets such as Bloom filters, for fast approximate parallel graph mining with guarantees on accuracy.</p>
+          <p class="authors">Maciej Besta, Cesare Miglioli, Paolo Sylos Labini, Jakub Tětek, Patrick Iff, Raghavendra Kanakagiri, <b>Saleh Ashkboos</b>, Kacper Janda, Michal Podstawski, Grzegorz Kwasniewski, Niels Gleinig, Flavio Vella, Onur Mutlu, Torsten Hoefler</p>
+          <p class="links">
+            <a href="https://arxiv.org/abs/2208.11469">Paper</a>
+          </p>
+        </article>
+
+        <!-- Earlier papers that were commented out on the old page. Add them here
+             as projects if you want them listed:
+             Motif Prediction with Graph Neural Networks (KDD 2022)
+             Flare: Flexible In-Network Allreduce (SC 2021)
+             New Bounds For Distributed Mean Estimation and Variance Reduction (ICLR 2021)
+             SparCML: High-Performance Sparse Communication for Machine Learning (SC 2019) -->
+
+      </div>
+    </div>
+  </section>
+
+
+  <footer class="footer">
+    <p>Last updated December 2026</p>
+  </footer>
+
+</div>
+
+<script src="js/site.js"></script>
+</body>
+</html>
